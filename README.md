@@ -65,11 +65,10 @@ Acesse a aplicação em `http://localhost:5173`.
 
 ### 2. Subir o Frontend React na Vercel
 
-1. Acesse [vercel.com/new](https://vercel.com/new) e importe este repositório (`Bertolo1980/cadastro`).
+1. Acesse [vercel.com/new](https://vercel.com/new) e importe este repositório (`Bertolo1980/cadastro_java`).
 2. O arquivo `vercel.json` na raiz já configura automaticamente o build de `frontend/` para `frontend/dist`.
-3. Em **Environment Variables**, adicione:
-   - `VITE_API_URL` = URL do seu backend (ex.: `https://cadastro-api.onrender.com`)
-4. Clique em **Deploy**.
+3. **Sem `VITE_API_URL`:** o app funciona automaticamente no modo **Local (Vercel)** usando `localStorage` do navegador (com os 4 clientes iniciais).
+4. **Com backend Spring Boot na nuvem:** em **Environment Variables**, adicione `VITE_API_URL` apontando para a URL do seu backend (ex.: `https://cadastro-api.onrender.com`) e clique em **Redeploy**.
 
 > O CORS do backend já permite automaticamente domínios `https://*.vercel.app` (customizável pela variável de ambiente `CORS_ALLOWED_ORIGINS`).
 
