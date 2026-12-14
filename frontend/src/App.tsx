@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Cliente, ClienteFormData } from './types/cliente';
-import { clienteService, ApiError } from './services/clienteService';
+import { clienteService, ApiError, IS_LOCAL_STORAGE_MODE } from './services/clienteService';
 import { formatDateTime, getInitials } from './utils/formatters';
 import { ClienteFormModal } from './components/ClienteFormModal';
 import { DeleteConfirmModal } from './components/DeleteConfirmModal';
@@ -126,9 +126,16 @@ export default function App() {
           </div>
 
           <div className="topbar-actions">
-            <span className="pill-badge" title="Banco H2 em memória">
+            <span
+              className="pill-badge"
+              title={
+                IS_LOCAL_STORAGE_MODE
+                  ? 'Armazenamento local no navegador (configure VITE_API_URL para usar a API Spring Boot)'
+                  : 'Conectado à API Spring Boot + H2'
+              }
+            >
               <Database size={14} />
-              H2 In-Memory
+              {IS_LOCAL_STORAGE_MODE ? 'Local (Vercel)' : 'Spring Boot + H2'}
             </span>
             <button type="button" className="btn btn-primary" onClick={handleOpenCreate}>
               <UserPlus size={16} />
